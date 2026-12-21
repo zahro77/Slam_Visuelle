@@ -1,0 +1,37 @@
+# Odometrie visuelle stereo (visual_odometry_node). Flottants avec point decimal.
+visual_odometry_node:
+  ros__parameters:
+    calibration_file: ""
+    odom_frame: "stereo_odom"          # = base_link au demarrage du node
+    max_features: 800                  # points par image-cle, repartis sur une grille 8 x 6
+    grid_cols: 8
+    grid_rows: 6
+    gftt_quality: 0.005
+    gftt_min_distance: 10
+    oversample: 3                      # candidats par place libre, avant verification
+    min_eigen: 0.0005                  # plancher de "coin" : rejette bords (marquages, trottoirs) et asphalte lisse
+    stereo_check: true                 # verification NCC de chaque point dans l'image droite
+    stereo_window: 11
+    stereo_max_disparity: 128
+    stereo_min_ncc: 0.8
+    stereo_peak_margin: 0.1            # 2e pic trop proche -> texture periodique, point rejete
+    stereo_max_disp_error: 1.0         # px entre pic NCC et disparite SGBM
+    klt_window: 21
+    klt_levels: 4                      # pyramide : grands deplacements (haute vitesse)
+    fb_max_error: 1.0                  # px, controle aller-retour
+    min_depth: 0.8
+    max_depth: 80.0                    # points verifies : les lointains contraignent bien la rotation
+    depth_edge_ratio: 0.05
+    ransac_reproj_px: 1.5
+    pnp_method: "ap3p"                 # solveur minimal du RANSAC (ap3p | epnp | sqpnp | iterative)
+    klt_use_prediction: true
+    ransac_iterations: 150
+    min_inliers: 25
+    kf_min_tracked: 80
+    kf_min_tracked_ratio: 0.4
+    kf_max_translation: 3.0
+    kf_max_rotation_deg: 10.0
+    max_speed: 60.0                    # m/s : mesure rejetee au-dela
+    max_rotation_rate_deg: 150.0
+    pixel_sigma: 1.0
+    cov_scale: 2.0

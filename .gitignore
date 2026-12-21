@@ -1,0 +1,22 @@
+# Liste blanche : seuls les packages ROS 2, la doc et ce README sont versionnes.
+# Rien de la simulation (scenes USD, Isaac Sim, trafic), ni bags, cartes, build/install/log.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/src/
+/src/*
+!/src/stereovision/
+!/src/slam/
+!/src/joystick_node/
+# script d'extraction de la calibration depuis la scene Isaac (simulation)
+/src/stereovision/scripts/
+# fichiers parasites
+__pycache__/
+*.pyc
+.pytest_cache/
+/src/slam/b2.txt
+*.usd
+*.usda
+*.usdc
+*.db3

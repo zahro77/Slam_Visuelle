@@ -1,0 +1,109 @@
+# Calibration stereo du SUV - generee automatiquement, NE PAS EDITER A LA MAIN.
+# Regenerer : ~/slam_ws/src/stereovision/scripts/extract_calibration.sh (lit Slam_City.usd)
+# puis colcon build --packages-select stereovision.
+# Reperes optiques : x droite, y bas, z avant ; unites m / px.
+# stereo.R, stereo.T : x_droite = R x_gauche + T.   Q : [x y z w] = Q [u v d 1] (OpenCV).
+# extrinsics.T_A_B : pose du repere B dans le repere A (p_A = T_A_B p_B), A/B parmi
+#   base (base_link), imu (imu_link), chassis, left/right (reperes optiques des cameras).
+# Ecrit le 2026-12-20T16:33:06
+image_width: 1024
+image_height: 576
+input_rectified: true
+frames: {left: camera_left_optical_frame, right: camera_right_optical_frame, base: base_link, imu: imu_link, chassis: chassis}
+topics: {left_image: /suv/stereo/left/image_raw, right_image: /suv/stereo/right/image_raw, left_info: /suv/stereo/left/camera_info,
+  right_info: /suv/stereo/right/camera_info, imu: /suv/imu/data_raw, ground_truth_odom: /suv/odom}
+left:
+  camera_matrix:
+  - [512.0, 0.0, 512.0]
+  - [0.0, 512.0, 288.0]
+  - [0.0, 0.0, 1.0]
+  distortion_model: plumb_bob
+  distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]
+  rectification_matrix:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
+  projection_matrix:
+  - [512.0, 0.0, 512.0, 0.0]
+  - [0.0, 512.0, 288.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+right:
+  camera_matrix:
+  - [512.0, 0.0, 512.0]
+  - [0.0, 512.0, 288.0]
+  - [0.0, 0.0, 1.0]
+  distortion_model: plumb_bob
+  distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]
+  rectification_matrix:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
+  projection_matrix:
+  - [512.0, 0.0, 512.0, -102.4]
+  - [0.0, 512.0, 288.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+stereo:
+  R:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
+  T: [-0.2, 0.0, 0.0]
+  baseline_m: 0.2
+  fx_times_baseline: 102.4
+  Q:
+  - [1.0, 0.0, 0.0, -512.0]
+  - [0.0, 1.0, 0.0, -288.0]
+  - [0.0, 0.0, 0.0, 512.0]
+  - [0.0, 0.0, 5.0, 0.0]
+extrinsics:
+  T_base_imu:
+  - [1.0, 0.0, 0.0, 0.033]
+  - [0.0, 1.0, 0.0, 0.005]
+  - [0.0, 0.0, 1.0, 0.532]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_base_left:
+  - [0.0, 0.0, 1.0, 1.5]
+  - [-1.0, 0.0, 0.0, 0.1]
+  - [0.0, -1.0, 0.0, 1.06]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_base_right:
+  - [0.0, 0.0, 1.0, 1.5]
+  - [-1.0, 0.0, 0.0, -0.1]
+  - [0.0, -1.0, 0.0, 1.06]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_chassis_base:
+  - [0.0, -1.0, 0.0, 0.0]
+  - [1.0, 0.0, 0.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_chassis_left:
+  - [1.0, 0.0, 0.0, -0.1]
+  - [0.0, 0.0, 1.0, 1.5]
+  - [0.0, -1.0, 0.0, 1.06]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_chassis_right:
+  - [1.0, 0.0, 0.0, 0.1]
+  - [0.0, 0.0, 1.0, 1.5]
+  - [0.0, -1.0, 0.0, 1.06]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_imu_left:
+  - [0.0, 0.0, 1.0, 1.467]
+  - [-1.0, 0.0, 0.0, 0.095]
+  - [0.0, -1.0, 0.0, 0.528]
+  - [0.0, 0.0, 0.0, 1.0]
+  T_imu_right:
+  - [0.0, 0.0, 1.0, 1.467]
+  - [-1.0, 0.0, 0.0, -0.105]
+  - [0.0, -1.0, 0.0, 0.528]
+  - [0.0, 0.0, 0.0, 1.0]
+source:
+  type: isaac_stage
+  stage: ~/slam_ws/Slam_City.usd
+  extracted: '2026-12-20T16:33:06'
+  left_camera_prim: /World/SUV/chassis/SG5_IMX490C_5300_GMSL2_H110SA_gauche/Camera_SG5_IMX490C_5300_GMSL2_H110SA
+  right_camera_prim: /World/SUV/chassis/SG5_IMX490C_5300_GMSL2_H110SA_droite/Camera_SG5_IMX490C_5300_GMSL2_H110SA
+  left_render_product: /World/SUV_SensorsGraph/render_product_left
+  right_render_product: /World/SUV_SensorsGraph/render_product_right
+  usd_camera: {focal_length: 4.320000171661377, horizontal_aperture: 8.640000343322754, vertical_aperture: 4.860000133514404,
+    projection: pinhole}
+warnings: []

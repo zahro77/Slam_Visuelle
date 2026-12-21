@@ -1,0 +1,74 @@
+# Parametres du slam_node (SLAM stereo inspire d'ORB-SLAM3). Valeurs = defauts de slam/keyframe.py SlamParams.
+slam_node:
+  ros__parameters:
+    calibration_file: ''              # vide : config de stereovision
+    vocabulary_file: ''               # vide : config/orb_vocabulary.npz du package (ros2 run slam train_vocabulary)
+    input_namespace: /stereo
+    odom_topic: /imu_stereo/odom      # odometrie fusionnee IMU + stereo
+    map_frame: slam_map
+    world_frame: world
+    publish_world_tf: false           # true : TF statique world -> slam_map depuis la VERITE Isaac (affichage)
+    pose_frame: slam_base_link        # TF slam_map -> pose estimee (vue RViz) ; '' : aucune
+    attach_sensor_tree: true          # TF slam_map -> world : capteurs/nuages affiches a la pose ESTIMEE
+    odom_max_gap: 0.05
+    map_period: 3.0                   # s
+    publish_grid: true
+    grid_period: 6.0
+    save_directory: ""                # vide : ~/slam_ws/maps (service ~/save_map)
+    # --- points ORB
+    n_features: 1500
+    scale_factor: 1.2
+    n_levels: 8
+    fast_threshold: 12
+    grid_cols: 8
+    grid_rows: 6
+    # --- profondeur des points
+    min_depth: 0.8
+    max_depth: 40.0  # points 3D (au-dela : observation monoculaire seulement)
+    stereo_window: 11
+    stereo_min_ncc: 0.8
+    stereo_peak_margin: 0.1
+    stereo_max_disp_error: 1.0
+    # --- images-cles (declenchees par l'odometrie)
+    kf_min_distance: 2.0  # m
+    kf_min_angle_deg: 8.0
+    kf_max_interval: 3.0  # s (meme a l'arret lent)
+    # --- suivi / carte locale
+    match_max_hamming: 50
+    match_ratio: 0.85
+    search_radius_px: 15.0
+    local_kfs: 6  # images-cles dont les points forment la carte locale
+    pnp_reproj_px: 2.0
+    min_tracked: 30  # en dessous : la pose de l'odometrie est conservee
+    max_odom_disagreement: 0.5  # m (+ 5 % du deplacement) entre vision et odometrie
+    # --- BA local
+    ba_window: 10
+    ba_iterations: 10
+    ba_pixel_sigma: 1.0
+    # facteurs odometriques dans le BA (equivalent des contraintes inertielles du BA d'ORB-SLAM3) :
+    # sigma = base + proportionnel a la distance entre images-cles
+    odom_factors: true
+    odom_sigma_t: 0.02  # m
+    odom_sigma_t_per_m: 0.01  # 1 % de la distance
+    odom_sigma_r_deg: 0.05  # gyro tres precis
+    odom_sigma_r_deg_per_m: 0.005
+    track_use_pnp_pose: false  # True : la pose PnP remplace la prediction (ORB-SLAM3 visuel pur)
+    # --- fermeture de boucle
+    loop_min_age: 20.0  # s : candidats plus vieux que ca
+    loop_min_score: 0.04
+    loop_consistency: 2  # detections consecutives coherentes
+    loop_cooldown_kfs: 10  # pas de nouvelle detection pendant N images-cles apres une boucle
+    loop_min_inliers: 40  # apres recherche guidee dans la carte locale du candidat
+    loop_min_pnp_inliers: 20  # 1re estimation sur appariements directs
+    loop_near_depth: 20.0  # m : seuls les points proches levent l'ambiguite lacet / translation
+    loop_min_near_inliers: 10
+    loop_cov_scale: 4.0  # covariance de l'arete de boucle = scale * H^-1 + plancher
+    loop_sigma_t_floor: 0.05  # m
+    loop_sigma_r_floor_deg: 0.1
+    # --- carte
+    cloud_step: 6  # pixels
+    cloud_max_depth: 25.0
+    voxel_size: 0.20
+    grid_resolution: 0.25
+    grid_min_height: 0.3  # m au-dessus de la route (obstacles)
+    grid_max_height: 2.5
